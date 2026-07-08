@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+    <h2>Patient Dashboard</h2>
+    <form class="d-flex" method="GET">
+        <input class="form-control me-2" type="search" name="search" placeholder="Search patient..." value="{{ search }}">
+        <button class="btn btn-outline-primary" type="submit">Search</button>
+    </form>
+</div>
+<hr>
+<div class="row">
+    {% for patient in patients %}
+    <div class="col-md-4 col-lg-3 mb-3">
+        <div class="card patient-card 
+            {% if patient.vitals and patient.vitals[-1].pews_score >= 4 %}critical
+            {% elif patient.vitals and patient.vitals[-1].pews_score >= 2 %}warning{% endif %}">
+            <div class="card-body">
+                <h5 class="card-title">{{ patient.first_name }} {{ patient.last_name }}</h5>
+                <p class="card-text">
+                    <small>Age: {{ patient.age_group }}</small><br>
+                    <small>Admitted: {{ patient.admission_date.strftime('%Y-%m-%d') }}</small><br>
+                    <small>Latest PEWS: 
+                        {% if patient.vitals %}
+                            {{ patient.vitals[-1].pews_score }}
+                        {% else %}N/A{% endif %}
+                    </small>
+                </p>
+                <a href="{{ url_for('patient_detail', patient_id=patient.id) }}" class="btn btn-sm btn-primary">View</a>
+                <a href="{{ url_for('record_vitals', patient_id=patient.id) }}" class="btn btn-sm btn-outline-success">Record Vitals</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    {% if not patients %}
+        <p class="text-muted">No patients found. {% if current_user.role in ['nurse','admin'] %}<a href="{{ url_for('register_patient') }}">Register one</a>.{% endif %}</p>
+    {% endif %}
+</div>
+{% endblock %}

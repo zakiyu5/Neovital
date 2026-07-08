@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Alert Inbox</h3>
+<table class="table">
+    <thead><tr><th>Time</th><th>Patient</th><th>Message</th><th>Severity</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+    {% for alert in alerts %}
+    <tr class="{% if not alert.is_read %}table-warning{% endif %}">
+        <td>{{ alert.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ alert.patient.first_name }} {{ alert.patient.last_name }}</td>
+        <td>{{ alert.message }}</td>
+        <td><span class="badge bg-{% if alert.severity=='critical' %}danger{% elif alert.severity=='warning' %}warning{% else %}info{% endif %}">{{ alert.severity }}</span></td>
+        <td>{{ 'Read' if alert.is_read else 'Unread' }}</td>
+        <td>{% if not alert.is_read %}<a href="{{ url_for('mark_alert_read', alert_id=alert.id) }}" class="btn btn-sm btn-outline-success">Mark Read</a>{% endif %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

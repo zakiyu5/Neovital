@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Medication Record – {{ patient.first_name }} {{ patient.last_name }}</h3>
+<form method="POST" class="row g-2">
+    <div class="col-md-3"><input name="drug_name" placeholder="Drug" class="form-control" required></div>
+    <div class="col-md-2"><input name="dose" placeholder="Dose" class="form-control"></div>
+    <div class="col-md-2"><input name="route" placeholder="Route" class="form-control"></div>
+    <div class="col-md-2"><input name="frequency" placeholder="Frequency" class="form-control"></div>
+    <div class="col-md-3"><input name="notes" placeholder="Notes" class="form-control"></div>
+    <div class="col-md-2"><button type="submit" class="btn btn-primary">Add</button></div>
+</form>
+<hr>
+<table class="table">
+    <thead><tr><th>Time</th><th>Drug</th><th>Dose</th><th>Route</th><th>Frequency</th><th>Notes</th></tr></thead>
+    <tbody>
+    {% for m in medications %}
+    <tr><td>{{ m.start_time.strftime('%Y-%m-%d %H:%M') }}</td><td>{{ m.drug_name }}</td><td>{{ m.dose }}</td><td>{{ m.route }}</td><td>{{ m.frequency }}</td><td>{{ m.notes }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

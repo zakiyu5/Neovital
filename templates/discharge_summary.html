@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h3>Discharge Summary</h3>
+        <p><strong>Patient:</strong> {{ patient.first_name }} {{ patient.last_name }}</p>
+        <p><strong>DOB:</strong> {{ patient.date_of_birth }} | <strong>Admitted:</strong> {{ patient.admission_date }}</p>
+        <h5>Last Recorded Vitals</h5>
+        <table class="table table-sm">
+            <tr><th>Time</th><th>Temp</th><th>HR</th><th>RR</th><th>SpO2</th><th>BP</th><th>PEWS</th></tr>
+            {% for v in vitals %}
+            <tr><td>{{ v.timestamp }}</td><td>{{ v.temperature }}</td><td>{{ v.heart_rate }}</td><td>{{ v.respiratory_rate }}</td><td>{{ v.oxygen_saturation }}</td><td>{{ v.systolic_bp }}/{{ v.diastolic_bp }}</td><td>{{ v.pews_score }}</td></tr>
+            {% endfor %}
+        </table>
+        <h5>Medications Administered</h5>
+        <ul>
+            {% for m in meds %}<li>{{ m.drug_name }} {{ m.dose }} {{ m.route }} ({{ m.frequency }})</li>{% endfor %}
+        </ul>
+    </div>
+</div>
+<button onclick="window.print()" class="btn btn-secondary no-print mt-2">Print / Save as PDF</button>
+{% endblock %}

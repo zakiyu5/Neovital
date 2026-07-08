@@ -1,0 +1,230 @@
+/* ====== NeoVital Modern UI/UX ====== */
+
+/* Import Google Font for cleaner typography */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Light theme */
+    --bg-light: #f4f7fc;
+    --card-light: #ffffff;
+    --text-light: #1a202c;
+    --border-light: #e2e8f0;
+    --primary: #2b6cb0;        /* deep blue */
+    --primary-light: #3182ce;
+    --success: #2f855a;
+    --warning: #d69e2e;
+    --danger: #c53030;
+    --info: #2b6cb0;
+
+    /* Dark theme */
+    --bg-dark: #1a202c;
+    --card-dark: #2d3748;
+    --text-dark: #e2e8f0;
+    --border-dark: #4a5568;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+* {
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+/* Navbar gradient */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #2b6cb0 0%, #2c5282 100%);
+}
+
+/* Cards */
+.card {
+    border: 1px solid var(--border-light);
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow-sm);
+    background-color: var(--card-light);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+body.dark-mode .card {
+    background-color: var(--card-dark);
+    border-color: var(--border-dark);
+    color: var(--text-dark);
+}
+
+/* Patient dashboard cards */
+.patient-card {
+    border-left: 4px solid var(--primary);
+    border-radius: 0.75rem;
+    transition: all 0.25s;
+}
+.patient-card.critical {
+    border-left-color: var(--danger);
+    background-color: #fff5f5;
+}
+body.dark-mode .patient-card.critical {
+    background-color: #3a2a2a;
+}
+.patient-card.warning {
+    border-left-color: var(--warning);
+    background-color: #fffff0;
+}
+body.dark-mode .patient-card.warning {
+    background-color: #3a3520;
+}
+
+.patient-card .card-title {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* Status badges */
+.badge-pulse {
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(197, 48, 48, 0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(197, 48, 48, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(197, 48, 48, 0); }
+}
+
+/* Buttons */
+.btn {
+    border-radius: 0.5rem;
+    font-weight: 500;
+    padding: 0.5rem 1.25rem;
+    transition: all 0.2s;
+}
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+.btn-primary:hover {
+    background-color: var(--primary-light);
+    border-color: var(--primary-light);
+    transform: translateY(-1px);
+}
+.btn-outline-primary {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+.btn-outline-primary:hover {
+    background-color: var(--primary);
+    color: #fff;
+}
+
+/* Tables */
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    background-color: transparent;
+}
+.table th {
+    background-color: #ebf4ff;
+    font-weight: 600;
+    border-bottom: 2px solid var(--primary);
+}
+body.dark-mode .table th {
+    background-color: #2c5282;
+    color: #fff;
+}
+.table td, .table th {
+    padding: 0.75rem 1rem;
+    vertical-align: middle;
+}
+.table-hover tbody tr:hover {
+    background-color: rgba(43, 108, 176, 0.04);
+}
+
+/* Forms */
+.form-control, .form-select {
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-light);
+    padding: 0.5rem 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.2rem rgba(43,108,176,0.15);
+}
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+    background-color: #2d3748;
+    border-color: var(--border-dark);
+    color: #fff;
+}
+
+/* Dark mode toggle */
+#darkModeToggle {
+    transition: all 0.2s;
+}
+body.dark-mode #darkModeToggle i {
+    content: "\f185"; /* sun icon */
+}
+
+/* Landing page cards */
+.feature-card {
+    border-radius: 1rem;
+    border: none;
+    background: linear-gradient(145deg, #ffffff, #f0f4ff);
+    box-shadow: var(--shadow);
+}
+body.dark-mode .feature-card {
+    background: linear-gradient(145deg, #2d3748, #1a202c);
+}
+
+/* Alert inbox */
+.alert-inbox .list-group-item {
+    border-left: 4px solid transparent;
+    transition: background 0.2s;
+}
+.alert-inbox .list-group-item.unread {
+    border-left-color: var(--warning);
+    background-color: #fffaf0;
+}
+body.dark-mode .alert-inbox .list-group-item.unread {
+    background-color: #3a3520;
+}
+
+/* Charts container */
+.chart-box {
+    background: var(--card-light);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 1.5rem;
+}
+body.dark-mode .chart-box {
+    background: var(--card-dark);
+}
+
+/* Responsive font sizes */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+}
+
+/* Print-friendly */
+@media print {
+    .no-print { display: none !important; }
+    .card { box-shadow: none; border: 1px solid #ddd; }
+    body { background: white !important; color: black !important; }
+}
